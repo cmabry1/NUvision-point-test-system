@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Game Point Score</title>
+</head>
+<body>
+
+<h2>Game Point Score Calculator</h2>
+<button onclick="calculateScore()">Enter Percentage</button>
+
+<p id="result"></p>
+
+<script>
+function gamepointscore(percentage) {
+    let number;
+
+    if (percentage >= 95) {
+        number = "10";
+    } else if (percentage >= 85) {
+        number = "9";
+    } else if (percentage >= 75) {
+        number = "8";
+    } else if (percentage >= 65) {
+        number = "7";
+    } else if (percentage >= 55) {
+        number = "6";
+    } else if (percentage >= 45) {
+        number = "5";
+    } else if (percentage >= 35) {
+        number = "4";
+    } else if (percentage >= 25) {
+        number = "3";
+    } else if (percentage >= 15) {
+        number = "2";
+    } else if (percentage >= 5) {
+        number = "1";
+    } else {
+        number = "0";
+    }
+
+    return [percentage.toFixed(2), number];
+}
+
+function calculateScore() {
+    let input = prompt("Enter your percentage:");
+    let percentage = parseFloat(input);
+
+    if (isNaN(percentage)) {
+        document.getElementById("result").innerHTML = "Invalid input!";
+        return;
+    }
+
+    let result = gamepointscore(percentage);
+
+    document.getElementById("result").innerHTML =
+        "Final Percentage: " + result[0] + "%<br>" +
+        "Point Value: " + result[1];
+}
+</script>
+
+</body>
+</html>
